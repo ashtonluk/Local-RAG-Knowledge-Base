@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local RAG Knowledge Base</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">✦</span><span>Local RAG</span></div>
+      <button class="new-chat" id="newChat">＋ Cuộc trò chuyện mới</button>
+      <div class="side-section"><span>Kho kiến thức</span><span id="status" class="status-dot">●</span></div>
+      <div class="instance-box"><small>LOCAL KNOWLEDGE BASE</small><strong id="instance">Đang tải…</strong><span id="statusText">Đang kiểm tra Ollama…</span></div>
+      <div class="storage-stats"><div><b id="docCount">0</b><span>Tài liệu</span></div><div><b id="chunkCount">0</b><span>Chunks</span></div><div><b id="vectorCount">0</b><span>Vectors FAISS</span></div></div>
+      <div class="side-bottom"><button id="openAiLog" class="side-action">⌁ Nhật ký AI</button><button id="refreshJobs" class="side-action">↻ Cập nhật trạng thái</button><p>Dữ liệu & mô hình chạy trên máy</p></div>
+    </aside>
+    <section class="main-panel">
+      <header class="topbar"><div><h1>Trợ lý tài liệu</h1><p>Trả lời căn cứ vào kho tài liệu nội bộ của bạn</p></div><button id="openUpload" class="upload-toggle">＋ Nhập tài liệu</button></header>
+      <div id="conversation" class="conversation"><div class="welcome"><div class="welcome-icon">✦</div><h2>Hỏi bất kỳ điều gì từ kho dữ liệu</h2><p>AI sẽ tìm nguồn liên quan, xếp hạng lại và trả lời kèm trích dẫn.</p><div class="suggestions"><button onclick="askSuggestion(this)">Tài liệu nào đề cập đến chính sách hoàn tiền?</button><button onclick="askSuggestion(this)">Các bước cài đặt sản phẩm là gì?</button><button onclick="askSuggestion(this)">Điều khoản chấm dứt hợp đồng nói gì?</button></div></div></div>
+      <form id="queryForm" class="composer"><textarea name="question" rows="1" placeholder="Hỏi bất kỳ điều gì về tài liệu…"></textarea><div class="composer-bottom"><span>Chỉ trả lời theo tài liệu đã lập chỉ mục</span><button type="submit" aria-label="Gửi câu hỏi">↑</button></div></form>
+    </section>
+    <dialog id="uploadDialog" class="upload-dialog"><section id="uploadPanel" class="upload-panel"><div class="panel-heading"><div><h2>Nhập tài liệu vào kho</h2><p>Hỗ trợ TXT, MD, CSV, JSON, DOCX và PDF có text. Nhiều file sẽ được xử lý lần lượt.</p></div><button id="closeUpload" class="close-upload" type="button" aria-label="Đóng">×</button></div><form id="uploadForm" class="upload-form"><input name="title" placeholder="Tên tài liệu (chỉ dùng khi upload một file)"><textarea name="content" rows="4" placeholder="Hoặc dán trực tiếp nội dung văn bản…"></textarea><div class="upload-row"><label class="file-picker"><input name="files" type="file" multiple accept=".txt,.md,.csv,.json,.docx,.pdf"><span>📎 Chọn tệp</span><em>Chưa chọn tệp nào</em></label><button>Đưa vào hàng đợi</button></div></form><div id="uploadResult" class="notice"></div><div id="jobList" class="job-list"></div></section></dialog>
+    <dialog id="aiLogDialog" class="upload-dialog"><section class="upload-panel ai-log-panel"><div class="panel-heading"><div><h2>Nhật ký AI</h2><p>Prompt, context, tool-call và text model đang trả về.</p></div><button id="closeAiLog" class="close-upload" type="button" aria-label="Đóng">×</button></div><textarea id="aiLogText" class="ai-log-text" readonly spellcheck="false" placeholder="Chưa có phiên RAG nào."></textarea></section></dialog>
+  </main><script src="/app.js"></script>
+</body></html>
